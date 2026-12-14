@@ -138,18 +138,6 @@ const entries: Entry[] = [
     action: "View source",
   },
   {
-    name: "VPCI Robotics",
-    year: "2024",
-    kind: "Websites",
-    color: "#ec96a4",
-    summary:
-      "A home for Victoria Park’s robotics team to introduce the Panthers and showcase their builds.",
-    stack: "HTML · CSS · JavaScript · Bootstrap",
-    image: "/project-archive/robotics.webp",
-    href: "https://vicparkrobotics.ca/",
-    action: "Visit site",
-  },
-  {
     name: "Build-A-Budget",
     year: "2024",
     kind: "Web apps",
@@ -160,6 +148,18 @@ const entries: Entry[] = [
     image: "/project-archive/budget.webp",
     href: "https://sassy33893.github.io/Budgeting-Fun/pages/index.html",
     action: "Open app",
+  },
+  {
+    name: "VPCI Robotics",
+    year: "2023",
+    kind: "Websites",
+    color: "#ec96a4",
+    summary:
+      "A home for Victoria Park’s robotics team to introduce the Panthers and showcase their builds.",
+    stack: "HTML · CSS · JavaScript · Bootstrap",
+    image: "/project-archive/robotics.webp",
+    href: "https://vicparkrobotics.ca/",
+    action: "Visit site",
   },
   {
     name: "Child Trafficking Aid",
