@@ -155,7 +155,7 @@ const entries: Entry[] = [
     kind: "Web apps",
     color: "#e3a389",
     summary:
-      "A hackathon-winning budgeting tool that charts income, expenses, debt and savings goals.",
+      "A budgeting tool that charts income, expenses, debt and savings goals.",
     stack: "JavaScript · Chart.js · Bootstrap",
     image: "/project-archive/budget.webp",
     href: "https://sassy33893.github.io/Budgeting-Fun/pages/index.html",
