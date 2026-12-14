@@ -97,9 +97,16 @@ export default defineConfig(({ mode }) => {
             resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
           });
           try {
-            const { renderPage } = await renderer.ssrLoadModule(
+            const { renderPage, renderArchive } = await renderer.ssrLoadModule(
               "/src/entry-server.tsx",
             );
+            // This standalone archive has no client app entry or sitemap link.
+            if (siteUrl === "https://ritvikgoyal.com") {
+              await writeFile(
+                path.resolve(outDir, "projects.html"),
+                renderArchive(manifest),
+              );
+            }
             for (const route of pageRoutes) {
               const isResume = route.id === "resume";
               const isProject = route.path.startsWith("/projects/");
@@ -204,6 +211,21 @@ export default defineConfig(({ mode }) => {
       {
         name: "dev-page-metadata",
         apply: "serve",
+        configureServer(server) {
+          server.middlewares.use(async (req, res, next) => {
+            if (!/^\/projects\/?$/.test(req.url?.split("?")[0] ?? ""))
+              return next();
+            try {
+              const { renderArchive } = await server.ssrLoadModule(
+                "/src/entry-server.tsx",
+              );
+              res.setHeader("Content-Type", "text/html; charset=utf-8");
+              res.end(renderArchive());
+            } catch (error) {
+              next(error);
+            }
+          });
+        },
         transformIndexHtml(html, context) {
           return html.replace(
             "<!--route-meta-->",

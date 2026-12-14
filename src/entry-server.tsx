@@ -1,6 +1,7 @@
 import Signature from "./concepts/signature/Signature";
 import type { DesignId } from "./content/site";
-import { renderToString } from "react-dom/server";
+import Archive from "./pages/Archive";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import Forma from "./concepts/forma/Forma";
 import Resume from "./pages/Resume";
 import Project from "./pages/Project";
@@ -20,5 +21,11 @@ export function renderPage(page: PageId, design: DesignId = "forma") {
     ) : (
       <Forma />
     ),
+  );
+}
+
+export function renderArchive(manifest: Record<string, { file: string }> = {}) {
+  return (
+    "<!doctype html>" + renderToStaticMarkup(<Archive manifest={manifest} />)
   );
 }

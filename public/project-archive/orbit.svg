@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -10 500 360" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="0" x2=".8" y1=".1" y2="1">
+      <stop stop-color="#e9dcff"/><stop offset=".5" stop-color="#b494ff"/><stop offset="1" stop-color="#8259d5"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".3" cy=".25" r=".78">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#d5ff5f"/><stop offset="1" stop-color="#779527"/>
+    </radialGradient>
+    <ellipse id="ring" rx="146" ry="78" stroke="url(#rim)" stroke-width="1.2"/>
+    <g id="turn">
+      <use xlink:href="#ring"/>
+      <use xlink:href="#ring" transform="translate(5 0) rotate(3)"/>
+      <use xlink:href="#ring" transform="translate(10 0) rotate(6)"/>
+      <use xlink:href="#ring" transform="translate(15 0) rotate(9)"/>
+      <use xlink:href="#ring" transform="translate(20 0) rotate(12)"/>
+      <use xlink:href="#ring" transform="translate(25 0) rotate(15)"/>
+    </g>
+  </defs>
+  <g transform="translate(251 150) rotate(-19)">
+    <ellipse rx="233" ry="67" stroke="#878296" stroke-width=".8" transform="rotate(30)"/>
+    <use xlink:href="#turn" transform="translate(-90 0) rotate(-45)"/>
+    <use xlink:href="#turn" transform="translate(-63 -18) rotate(-27)"/>
+    <use xlink:href="#turn" transform="translate(-34 -29) rotate(-9)"/>
+    <use xlink:href="#turn" transform="translate(-4 -32) rotate(9)"/>
+    <use xlink:href="#turn" transform="translate(25 -26) rotate(27)"/>
+    <use xlink:href="#turn" transform="translate(50 -11) rotate(45)"/>
+    <use xlink:href="#turn" transform="translate(70 11) rotate(63)"/>
+    <path d="M-233 0a233 67 0 0 0 466 0" stroke="#d5ff5f" transform="rotate(30)"/>
+    <circle r="13" cx="176" cy="77" fill="url(#ball)" transform="rotate(20)"/>
+    <circle r="6" cx="-220" cy="-27" fill="#d5ff5f" transform="rotate(30)"/>
+  </g>
+</svg>
