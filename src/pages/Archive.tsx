@@ -167,7 +167,7 @@ const entries: Entry[] = [
     kind: "Websites",
     color: "#99b7dc",
     summary:
-      "An AmberHacks winning project that brings together support resources, statistics and survivor stories.",
+      "My first hackathon project, built at AmberHacks, brings together support resources, statistics and survivor stories.",
     stack: "HTML · CSS · JavaScript · Bootstrap",
     image: "/project-archive/aid.webp",
     href: "https://ritvikgoyal1.github.io/Child-Trafficking-Aid/",
