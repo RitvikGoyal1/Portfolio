@@ -5,7 +5,20 @@ test("the footer links to the archive right after Instagram", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
-  const link = page.locator('.world-footer a[aria-label^="Instagram"] + a');
+  const app =
+    process.env.VITE_SITE_DESIGN === "signature" &&
+    process.env.VITE_SITE_URL === "https://app.ritvikgoyal.com";
+  const link = page.locator(
+    app
+      ? '.sig-archive-pair a[href="/projects"]'
+      : '.world-footer a[aria-label^="Instagram"] + a',
+  );
+  if (app) {
+    await expect(page.locator(".sig-archive-pair a")).toHaveCount(2);
+    await expect(
+      page.locator(".sig-archive-pair a").first(),
+    ).toHaveAccessibleName(/^Instagram/);
+  }
   await expect(link).toHaveAccessibleName("All projects");
   await expect(link).toHaveAttribute("href", "/projects");
   await link.click();
@@ -13,7 +26,9 @@ test("the footer links to the archive right after Instagram", async ({
   await expect(page.getByRole("heading", { level: 2 })).toHaveCount(14);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://ritvikgoyal.com/projects",
+    app
+      ? "https://app.ritvikgoyal.com/projects"
+      : "https://ritvikgoyal.com/projects",
   );
   await page.getByRole("button", { name: "Mobile" }).click();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([

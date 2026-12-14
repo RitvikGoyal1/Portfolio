@@ -225,11 +225,24 @@ function ProjectTile({ entry, index }: { entry: Entry; index: number }) {
 }
 
 type Manifest = Record<string, { file: string }>;
-export default function Archive({ manifest }: { manifest: Manifest }) {
+export default function Archive({
+  manifest,
+  signature,
+}: {
+  manifest: Manifest;
+  signature: boolean;
+}) {
   function font(name: string, weight: number) {
     const source = `node_modules/@fontsource/${name}/files/${name}-latin-${weight}-normal.woff2`;
     return "/" + (manifest[source]?.file ?? source);
   }
+  const origin = signature
+    ? "https://app.ritvikgoyal.com"
+    : "https://ritvikgoyal.com";
+  const manrope =
+    "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2";
+  const italic =
+    "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2";
   return (
     <html lang="en">
       <head>
@@ -241,41 +254,79 @@ export default function Archive({ manifest }: { manifest: Manifest }) {
           content="Ritvik Goyal’s software projects from 2022 to 2026, including apps, hackathon builds and community websites."
         />
         <meta name="robots" content="noindex, follow" />
-        <meta name="theme-color" content="#101115" />
-        <link rel="canonical" href="https://ritvikgoyal.com/projects" />
+        <meta name="theme-color" content={signature ? "#111310" : "#101115"} />
+        <link rel="canonical" href={origin + "/projects"} />
         <link rel="icon" href="/favicon.svg" />
-        <style>{`
+        <style>
+          {signature
+            ? `
+        @font-face{font-family:Manrope;src:url(/${manifest[manrope]?.file ?? manrope});font-display:swap;font-weight:200 800}
+        @font-face{font-family:Instrument Serif;src:url(/${manifest[italic]?.file ?? italic});font-display:swap;font-style:italic}
+      `
+            : `
         @font-face{font-family:Barlow;src:url(${font("barlow", 400)});font-display:swap}
         @font-face{font-family:Barlow;src:url(${font("barlow", 500)});font-display:swap;font-weight:500}
         @font-face{font-family:Condensed;src:url(${font("barlow-condensed", 700)});font-display:swap;font-weight:700}
-      `}</style>
+      `}
+        </style>
         <link rel="stylesheet" href="/project-archive/archive.css" />
+        {signature && (
+          <link rel="stylesheet" href="/project-archive/signature.css" />
+        )}
         <script defer src="/project-archive/archive.js"></script>
       </head>
       <body id="top">
-        <header>
-          <a className="logo" href="/" aria-label="Ritvik Goyal, home">
-            rg<span>.</span>
-          </a>
-          <span className="byline">
-            Ritvik Goyal
-            <br />
-            Developer, Toronto
-          </span>
-          <a className="back" href="/">
-            <ArrowLeft size={16} /> Back home
-          </a>
-        </header>
+        {signature ? (
+          <div className="masthead">
+            <header>
+              <a href="/" className="monogram" aria-label="Ritvik Goyal, home">
+                r<span>g</span>
+                <i />
+              </a>
+              <span className="byline">Software, with a human side</span>
+              <a className="back" href="/">
+                <ArrowLeft size={16} />
+                Back home
+              </a>
+            </header>
+          </div>
+        ) : (
+          <header>
+            <a className="logo" href="/" aria-label="Ritvik Goyal, home">
+              rg<span>.</span>
+            </a>
+            <span className="byline">
+              Ritvik Goyal
+              <br />
+              Developer, Toronto
+            </span>
+            <a className="back" href="/">
+              <ArrowLeft size={16} /> Back home
+            </a>
+          </header>
+        )}
         <main>
-          <div className="hero">
-            <div>
-              <p className="eyebrow">2022 — 2026</p>
+          {signature ? (
+            <div className="hero">
+              <div className="eyebrow">
+                <span>Ritvik Goyal</span>
+                <span>2022 — 2026</span>
+              </div>
               <h1>
-                Projects<span>.</span>
+                All <em>projects.</em>
               </h1>
             </div>
-            <img src="/project-archive/orbit.svg" alt="" />
-          </div>
+          ) : (
+            <div className="hero">
+              <div>
+                <p className="eyebrow">2022 — 2026</p>
+                <h1>
+                  Projects<span>.</span>
+                </h1>
+              </div>
+              <img src="/project-archive/orbit.svg" alt="" />
+            </div>
+          )}
           <div className="controls" hidden>
             <div
               className="filters"

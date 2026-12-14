@@ -58,7 +58,12 @@ export default defineConfig(({ mode }) => {
     (design === "signature"
       ? "https://ritvikgoyal.com"
       : "https://app.ritvikgoyal.com");
-  const outDir = design === "signature" && !isPages ? "dist-signature" : "dist";
+  const appSignature =
+    design === "signature" && siteUrl === "https://app.ritvikgoyal.com";
+  const outDir =
+    design === "signature" && !isPages && !appSignature
+      ? "dist-signature"
+      : "dist";
   const define = {
     "import.meta.env.VITE_SITE_DESIGN": JSON.stringify(design),
     "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
@@ -101,10 +106,10 @@ export default defineConfig(({ mode }) => {
               "/src/entry-server.tsx",
             );
             // This standalone archive has no client app entry or sitemap link.
-            if (siteUrl === "https://ritvikgoyal.com") {
+            if (siteUrl === "https://ritvikgoyal.com" || appSignature) {
               await writeFile(
                 path.resolve(outDir, "projects.html"),
-                renderArchive(manifest),
+                renderArchive(manifest, appSignature),
               );
             }
             for (const route of pageRoutes) {
@@ -220,7 +225,7 @@ export default defineConfig(({ mode }) => {
                 "/src/entry-server.tsx",
               );
               res.setHeader("Content-Type", "text/html; charset=utf-8");
-              res.end(renderArchive());
+              res.end(renderArchive({}, appSignature));
             } catch (error) {
               next(error);
             }

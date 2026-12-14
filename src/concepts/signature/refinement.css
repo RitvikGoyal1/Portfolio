@@ -314,6 +314,12 @@
 .sig-socials {
   flex-wrap: wrap;
 }
+.sig-archive-pair {
+  display: inline-flex;
+  align-items: center;
+  column-gap: inherit;
+  white-space: nowrap;
+}
 .sig-footer {
   padding-bottom: 65px;
 }

@@ -1,8 +1,8 @@
 # Ritvik Goyal: Signature & Playground
 
-This codebase maintains exactly two designs: **Signature** for [ritvikgoyal.com](https://ritvikgoyal.com/) and **Playground** for [app.ritvikgoyal.com](https://app.ritvikgoyal.com/). Both read the same project records and X/Instagram profiles. Obsidian, Atelier, Signal, and the older portfolio implementations have been removed.
+This codebase maintains exactly two designs: **Playground** for [ritvikgoyal.com](https://ritvikgoyal.com/) and **Signature** for [app.ritvikgoyal.com](https://app.ritvikgoyal.com/). Both read the same project records and X/Instagram profiles. Obsidian, Atelier, Signal, and the older portfolio implementations have been removed.
 
-The default development homepage is a continuous Three.js scroll world live at **[app.ritvikgoyal.com](https://app.ritvikgoyal.com/)**. Native scroll travels through a giant portal, three interactive project instruments, the maker’s portrait, and an open invitation to collaborate. Code-generated geometry, self-hosted fonts, and local screenshots keep the world self-contained.
+The default development homepage is a continuous Three.js scroll world live at **[ritvikgoyal.com](https://ritvikgoyal.com/)**. Native scroll travels through a giant portal, three interactive project instruments, the maker’s portrait, and an open invitation to collaborate. Code-generated geometry, self-hosted fonts, and local screenshots keep the world self-contained.
 
 Remix the portal, explode Dealify’s layers, scatter the WealthSnaps snapshot, or bend the StudyFlow clock. Chapter links offer direct access, and Reading mode turns off the renderer. Reduced-motion preferences, WebGL failure, and JavaScript-disabled visits retain all project content and links.
 
@@ -29,16 +29,18 @@ WealthSnaps replaces Synapse in selected work. Its shared record describes the R
 
 ## Publish
 
-The root domain is connected to GitHub `main` through the Cloudflare Pages project `portfolio`. Its existing `npm run build` / `dist` pipeline is preserved: Cloudflare's `CF_PAGES=1` environment selects Signature, the root-domain metadata, and `dist` as the output directory. Pushing `main` triggers this deployment; verify its GitHub Cloudflare Pages check and the live site afterward.
+Both sites share the records, filters and view controls in the project archive. The main site uses the Playground footer and archive. The app uses the Signature footer and its own stylesheet and ribbon. Both links point to the local `/projects` page.
 
-Playground is a separate Cloudflare Worker with static assets, `ritvik-playground`, attached to `app.ritvikgoyal.com`. After authenticating Wrangler, run:
+The main homepage runs on the `ritvik-root` Worker. Cloudflare Pages builds the main archive from GitHub `main` and serves `/projects` and `/project-archive/*` through route exceptions. Existing `/projects/<slug>` pages stay on the root Worker.
+
+The separate `ritvik-playground` Worker serves the **Signature** site on `app.ritvikgoyal.com`. Use `npm run dev:app` for local development. Build its files in `dist/` with the following commands before publishing to that Worker. The default development build uses a different design.
 
 ```sh
-npm run build
-npm run deploy
+npm run build:app
+npm run preview
 ```
 
-The app custom domain is declared in `wrangler.toml`. Earlier Worker releases used the authenticated Cloudflare dashboard upload flow. A Pages deployment does not itself publish this separate Worker. See [world design, skills and release verification](docs/PLAYGROUND-WORLD.md).
+The Worker can be updated through the Cloudflare dashboard or with `npm run deploy` after building the app. A Cloudflare Pages build alone does not update the app Worker.
 
 After publishing, verify the real Cloudflare routes and notify participating search engines of the canonical URLs:
 

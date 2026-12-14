@@ -24,8 +24,12 @@ export function renderPage(page: PageId, design: DesignId = "forma") {
   );
 }
 
-export function renderArchive(manifest: Record<string, { file: string }> = {}) {
+export function renderArchive(
+  manifest: Record<string, { file: string }> = {},
+  signature = false,
+) {
   return (
-    "<!doctype html>" + renderToStaticMarkup(<Archive manifest={manifest} />)
+    "<!doctype html>" +
+    renderToStaticMarkup(<Archive manifest={manifest} signature={signature} />)
   );
 }

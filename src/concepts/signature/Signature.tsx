@@ -340,6 +340,23 @@ export default function Signature() {
     }
   };
 
+  const showArchive =
+    import.meta.env.VITE_SITE_DESIGN === "signature" &&
+    import.meta.env.VITE_SITE_URL === "https://app.ritvikgoyal.com";
+  const instagramLink = (
+    <Magnetic>
+      <a
+        href={instagramProfile.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Instagram (${instagramProfile.handle})`}
+      >
+        <ScrambleText text="Instagram" />
+        <ArrowUpRight size={16} />
+      </a>
+    </Magnetic>
+  );
+
   return (
     <div
       ref={root}
@@ -807,17 +824,19 @@ export default function Signature() {
                 <ArrowUpRight size={16} />
               </a>
             </Magnetic>
-            <Magnetic>
-              <a
-                href={instagramProfile.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Instagram (${instagramProfile.handle})`}
-              >
-                <ScrambleText text="Instagram" />
-                <ArrowUpRight size={16} />
-              </a>
-            </Magnetic>
+            {showArchive ? (
+              <span className="sig-archive-pair">
+                {instagramLink}
+                <Magnetic>
+                  <a href="/projects">
+                    <ScrambleText text="All projects" />
+                    <ArrowUpRight size={16} />
+                  </a>
+                </Magnetic>
+              </span>
+            ) : (
+              instagramLink
+            )}
           </div>
         </section>
       </main>

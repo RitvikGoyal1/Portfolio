@@ -13,6 +13,8 @@
     "typecheck": "tsc -b",
     "test:e2e": "playwright test",
     "test:production": "playwright test --config playwright.production.config.ts",
+    "build:app": "VITE_SITE_DESIGN=signature VITE_SITE_URL=https://app.ritvikgoyal.com npm run build",
+    "dev:app": "VITE_SITE_DESIGN=signature VITE_SITE_URL=https://app.ritvikgoyal.com vite",
     "build:signature": "VITE_SITE_DESIGN=signature VITE_SITE_URL=https://ritvikgoyal.com npm run build",
     "build:all": "npm run build && npm run build:signature",
     "dev:signature": "VITE_SITE_DESIGN=signature VITE_SITE_URL=https://ritvikgoyal.com vite",
