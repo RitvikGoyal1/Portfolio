@@ -7,6 +7,10 @@ import { chapters, type WorldState } from "./worldSpec";
 import { useJourney } from "./useJourney";
 import "./forma.css";
 
+const hasArchive =
+  import.meta.env.DEV ||
+  import.meta.env.VITE_SITE_URL === "https://ritvikgoyal.com";
+
 const projects = [
   {
     id: "dealify",
@@ -465,7 +469,7 @@ export default function Forma() {
             <a href="mailto:connect@ritvikgoyal.com">
               connect@ritvikgoyal.com <Arrow />
             </a>
-            <div>
+            <div className={hasArchive ? "world-footer-links" : undefined}>
               <a
                 href="https://github.com/RitvikGoyal1"
                 target="_blank"
@@ -503,6 +507,11 @@ export default function Forma() {
               >
                 Instagram <Arrow />
               </a>
+              {hasArchive && (
+                <a href="/projects">
+                  All projects <Arrow />
+                </a>
+              )}
             </div>
             <div className="world-footer-bottom">
               <span>© {new Date().getFullYear()} Ritvik Goyal</span>

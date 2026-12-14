@@ -1,12 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("the archive stays separate from the homepage", async ({ page }) => {
+test("the footer links to the archive right after Instagram", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(
-    page.locator('a[href="/projects"],a[href="/projects/"]'),
-  ).toHaveCount(0);
-  await page.goto("/projects");
+  const link = page.locator('.world-footer a[aria-label^="Instagram"] + a');
+  await expect(link).toHaveAccessibleName("All projects");
+  await expect(link).toHaveAttribute("href", "/projects");
+  await link.click();
+  await expect(page).toHaveURL(/\/projects$/);
   await expect(page.getByRole("heading", { level: 2 })).toHaveCount(14);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",

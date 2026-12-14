@@ -852,6 +852,24 @@
   margin-top: 25px;
   font-size: 12px;
 }
+.world-footer-links a {
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .world-footer .world-footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    gap: 0 12px;
+    font-size: 12px;
+  }
+  .world-footer-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 44px;
+  }
+}
 .world-footer-bottom {
   border-top: 1px solid #10111538;
   padding-top: 25px;
